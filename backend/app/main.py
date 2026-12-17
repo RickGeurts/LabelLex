@@ -7,8 +7,9 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from .config import settings
 from .db import Base, SessionLocal, engine, run_lightweight_migrations
@@ -63,3 +64,18 @@ app.include_router(publish.router)
 @app.get("/api/health", tags=["meta"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+_dist = settings.frontend_dist_dir.resolve()
+if (_dist / "index.html").is_file():
+
+    # Registered last so every /api route wins; unknown paths fall back to
+    # index.html because the SPA uses BrowserRouter (deep links must load it).
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str) -> FileResponse:
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404)
+        candidate = (_dist / full_path).resolve()
+        if full_path and candidate.is_file() and candidate.is_relative_to(_dist):
+            return FileResponse(candidate)
+        return FileResponse(_dist / "index.html")

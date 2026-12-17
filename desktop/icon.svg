@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#14203a"/>
+
+  <!-- shadow + page -->
+  <path transform="translate(10 16)" d="M250 232 a32 32 0 0 1 32 -32 h330 l108 108 v464 a32 32 0 0 1 -32 32 h-406 a32 32 0 0 1 -32 -32 z" fill="#000000" opacity="0.4"/>
+  <path d="M250 232 a32 32 0 0 1 32 -32 h330 l108 108 v464 a32 32 0 0 1 -32 32 h-406 a32 32 0 0 1 -32 -32 z" fill="#f8fafc"/>
+  <path d="M612 200 v76 a32 32 0 0 0 32 32 h76 z" fill="#c9d3e3"/>
+
+  <!-- text lines -->
+  <rect x="312" y="300" width="230" height="22" rx="11" fill="#94a3b8"/>
+  <rect x="312" y="372" width="352" height="18" rx="9" fill="#cbd5e1"/>
+  <!-- book-marker highlight -->
+  <rect x="296" y="418" width="388" height="54" rx="10" fill="#fbbf24" opacity="0.9"/>
+  <rect x="312" y="436" width="352" height="18" rx="9" fill="#78501a" opacity="0.55"/>
+  <rect x="296" y="476" width="250" height="54" rx="10" fill="#fbbf24" opacity="0.9"/>
+  <rect x="312" y="494" width="218" height="18" rx="9" fill="#78501a" opacity="0.55"/>
+  <rect x="312" y="572" width="352" height="18" rx="9" fill="#cbd5e1"/>
+  <rect x="312" y="630" width="300" height="18" rx="9" fill="#cbd5e1"/>
+  <rect x="312" y="688" width="200" height="18" rx="9" fill="#cbd5e1"/>
+
+  <!-- label tag with section sign -->
+  <g transform="rotate(-18 690 690)">
+    <path d="M560 618 h196 a28 28 0 0 1 28 28 v108 a28 28 0 0 1 -28 28 h-196 l-62 -82 z" fill="#2563eb" stroke="#0b1222" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="548" cy="700" r="14" fill="#0b1222"/>
+    <text x="680" y="738" font-family="Georgia, 'Times New Roman', serif" font-size="128" font-weight="bold" fill="#ffffff" text-anchor="middle">§</text>
+  </g>
+</svg>

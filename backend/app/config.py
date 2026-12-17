@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     db_url: str = f"sqlite:///{REPO_ROOT / 'backend' / 'labellex.db'}"
     storage_dir: Path = REPO_ROOT / "storage"
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Built SPA (`npm run build`). Served by the backend when present so the
+    # desktop app needs no Vite dev server.
+    frontend_dist_dir: Path = REPO_ROOT / "frontend" / "dist"
 
     # v0 single-user — no auth yet. Seed creates this user on startup.
     default_user_id: int = 1

@@ -81,6 +81,12 @@ frontend/
     styles.css
     vite-env.d.ts
 
+desktop/
+  launcher.py          Desktop shell: in-process uvicorn + pywebview window
+  icon.svg             App icon source (rendered to .icns at build time)
+  macos/stub.c         Native bundle executable that embeds libpython
+  build_macos_app.sh   Builds frontend + LabelLex.app → ~/Applications
+
 storage/uploads/{id}.pdf       Uploaded PDFs (gitignored)
 backend/labellex.db[-wal|-shm] SQLite + WAL sidecars (gitignored)
 example_*.pdf                  Test fixtures (gitignored)
@@ -101,6 +107,24 @@ cd frontend
 npm install   # first time only
 npm run dev   # opens on http://localhost:5173 (or 5174 if 5173 is taken)
 ```
+
+Desktop app (macOS):
+
+```
+uv pip install --python .venv/bin/python pywebview   # first time only
+./desktop/build_macos_app.sh                         # builds + installs ~/Applications/LabelLex.app
+.venv/bin/python desktop/launcher.py                 # or run the shell without a bundle
+```
+
+The app runs this checkout's code with the repo `.venv` (same DB and
+uploads as the dev servers), serves `frontend/dist` from FastAPI on
+`127.0.0.1:47615` (fixed so WebView localStorage survives relaunches;
+falls back to a random port if taken), and logs to
+`~/Library/Logs/LabelLex/labellex.log`. Frontend changes need a rebuild
+(re-run the script); backend changes only need an app restart. The
+bundle executable embeds libpython (`desktop/macos/stub.c`) rather than
+exec'ing python, so the Dock shows LabelLex's icon/name instead of a
+separate Python tile — rebuild if the venv's Python minor version changes.
 
 Tables and the default user/project/labels are created on backend startup
 (`lifespan` → `Base.metadata.create_all` → `seed`). Idempotent.
